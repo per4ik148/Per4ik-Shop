@@ -1,0 +1,296 @@
+:root {
+    --bg-color: #0b0e14;
+    --card-bg: #131924;
+    --sidebar-bg: #0e121a;
+    --accent-color: #00ff66;
+    --text-main: #ffffff;
+    --text-muted: #8a96a3;
+    --danger-color: #ff3344;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.app-layout {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Сайдбар (Версия для ПК) */
+.sidebar {
+    width: 260px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid #1f293d;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 15px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.sidebar .logo {
+    font-size: 26px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.sidebar .logo span { color: var(--accent-color); }
+.tabs-vertical { display: flex; flex-direction: column; gap: 15px; flex-grow: 1; }
+
+.tab-btn {
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    border: 1px solid #1f293d;
+    padding: 16px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 15px;
+    transition: all 0.25s ease;
+    width: 100%;
+}
+
+.tab-btn:hover, .tab-btn.active {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    background-color: #1a2333;
+    transform: translateX(4px);
+    box-shadow: 0 0 15px rgba(0, 255, 102, 0.15);
+}
+
+.sidebar-badges { display: flex; flex-direction: column; gap: 10px; }
+.sidebar-badges span {
+    background: #151b26; 
+    padding: 10px; 
+    border-radius: 8px; 
+    font-size: 12px;
+    text-align: center; 
+    color: var(--text-muted); 
+    border: 1px solid #1f293d;
+}
+
+/* Правая часть контента */
+.main-content {
+    flex-grow: 1; display: flex; flex-direction: column; height: 100vh;
+    overflow-y: auto; background: radial-gradient(circle at top right, #131924 0%, var(--bg-color) 60%);
+}
+
+.clean-header {
+    padding: 30px 40px 20px 40px; border-bottom: 1px solid #1f293d;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 15px;
+}
+
+.hero-title h1 { font-size: 32px; margin: 0 0 8px 0; }
+.hero-title p { color: var(--text-muted); margin: 0; font-size: 15px; }
+
+/* Виджет корзины */
+.cart-widget {
+    background: var(--card-bg); border: 1px solid #1f293d;
+    padding: 12px 20px; border-radius: 12px; display: flex;
+    align-items: center; gap: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    cursor: pointer; transition: all 0.2s; flex-shrink: 0;
+}
+
+.cart-widget:hover { border-color: var(--accent-color); transform: scale(1.03); }
+.cart-widget i { font-size: 22px; color: var(--accent-color); }
+.cart-info { display: flex; flex-direction: column; font-size: 13px; }
+.cart-total-price { color: var(--accent-color); font-weight: bold; font-size: 15px; }
+
+.container { padding: 40px; flex: 1; }
+.products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
+
+/* Карточки */
+.product-card {
+    background-color: var(--card-bg); border-radius: 14px; overflow: hidden;
+    border: 1px solid #1f293d; transition: all 0.3s ease;
+    display: flex; flex-direction: column; cursor: pointer;
+    animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0;
+}
+
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.product-card:hover { transform: translateY(-5px); border-color: var(--accent-color); box-shadow: 0 8px 25px rgba(0, 255, 102, 0.15); }
+.product-img { width: 100%; height: 140px; background-color: #1a2230; display: flex; align-items: center; justify-content: center; font-size: 50px; border-bottom: 1px solid #1f293d; }
+.product-img i { font-size: 60px; display: flex; align-items: center; justify-content: center; }
+.product-info { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
+.product-title { font-size: 18px; margin: 0 0 15px 0; font-weight: 700; line-height: 1.4; }
+.product-prices { margin-top: auto; background: #0b0e14; padding: 12px; border-radius: 10px; border: 1px solid #1f293d; }
+.price-row { display: flex; justify-content: space-between; font-size: 13px; margin: 6px 0; }
+.price-row:not(:last-child) { border-bottom: 1px solid #131924; padding-bottom: 6px; }
+.price-val { color: var(--accent-color); font-weight: bold; }
+
+.hidden { display: none !important; }
+
+/* Детальный просмотр */
+.back-btn { background: #1a2333; border: 1px solid #1f293d; color: #fff; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: 600; margin-bottom: 20px; transition: all 0.2s; }
+.product-detail-wrapper { display: grid; grid-template-columns: 300px 1fr; gap: 30px; background: var(--card-bg); border: 1px solid #1f293d; border-radius: 16px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+.detail-left { background: #1a2230; border: 1px solid #1f293d; border-radius: 14px; height: 300px; display: flex; align-items: center; justify-content: center; font-size: 100px; }
+.detail-left i { font-size: 110px; }
+.detail-right h2 { font-size: 28px; margin: 0 0 15px 0; color: #fff; }
+.detail-description { font-size: 15px; line-height: 1.6; color: var(--text-muted); }
+.detail-description h3 { color: #fff; margin-top: 25px; font-size: 17px; }
+.detail-actions-panel { margin-top: 25px; background: #0e121a; border: 1px solid #1f293d; border-radius: 14px; padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.action-price-info { display: flex; flex-direction: column; }
+.action-price-val { font-size: 26px; font-weight: 800; color: var(--accent-color); }
+.action-buttons { display: flex; gap: 12px; }
+.action-btn { border: none; padding: 14px 24px; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.add-to-cart-btn { background-color: #1a2333; color: #fff; border: 1px solid #2d3b54; }
+.add-to-cart-btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
+.buy-now-btn { background-color: var(--accent-color); color: #000; }
+
+/* Страница корзины */
+.cart-page-layout { display: grid; grid-template-columns: 1fr 320px; gap: 25px; margin-top: 10px; }
+.cart-items-list { display: flex; flex-direction: column; gap: 12px; }
+.cart-item-row { display: flex; align-items: center; background: var(--card-bg); border: 1px solid #1f293d; border-radius: 12px; padding: 15px; gap: 15px; }
+.cart-item-row .item-img { font-size: 28px; width: 45px; text-align: center; }
+.cart-item-row .item-img i { font-size: 30px; }
+.cart-item-row .item-details h4 { margin: 0 0 4px 0; font-size: 16px; }
+.cart-item-row .item-details p { margin: 0; color: var(--accent-color); font-weight: bold; font-size: 14px; }
+.cart-item-row .remove-item-btn { background: none; border: none; color: var(--danger-color); font-size: 24px; cursor: pointer; }
+
+.cart-summary-card { background: #0e121a; border: 1px solid #1f293d; border-radius: 14px; padding: 20px; height: fit-content; }
+.cart-summary-card h3 { margin: 0 0 15px 0; font-size: 18px; border-bottom: 1px solid #1f293d; padding-bottom: 8px; }
+.summary-row { display: flex; justify-content: space-between; margin: 10px 0; font-size: 14px; }
+.total-row { border-top: 1px solid #1f293d; padding-top: 12px; margin-top: 12px; font-weight: bold; font-size: 16px; color: #fff; }
+.total-row span:last-child { color: var(--accent-color); font-size: 20px; }
+.checkout-btn { width: 100%; background: var(--accent-color); color: #000; border: none; padding: 14px; border-radius: 10px; font-weight: bold; font-size: 15px; cursor: pointer; margin-top: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+/* Модалка оплаты */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(4, 6, 10, 0.85); display: flex; align-items: center; justify-content: center; z-index: 999; padding: 15px; box-sizing: border-box; }
+.modal-card { background: var(--card-bg); border: 1px solid #1f293d; width: 100%; max-width: 460px; border-radius: 16px; padding: 30px; position: relative; text-align: center; box-sizing: border-box; }
+.modal-close { position: absolute; top: 10px; right: 15px; background: none; border: none; color: var(--text-muted); font-size: 28px; cursor: pointer; }
+.payment-methods { display: flex; flex-direction: column; gap: 10px; }
+.pay-method-btn { background: #1a2333; border: 1px solid #2d3b54; color: #fff; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.instruction-box { margin-top: 20px; background: #0b0e14; border: 1px solid #1f293d; padding: 15px; border-radius: 12px; text-align: left; }
+.confirm-payment-btn { display: flex; align-items: center; justify-content: center; gap: 8px; background: #0088cc; color: #fff; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: bold; text-align: center; font-size: 14px; }
+
+footer { text-align: center; padding: 30px 20px; background-color: #07090d; border-top: 1px solid #1f293d; }
+.footer-contacts { display: flex; justify-content: center; gap: 15px; margin-bottom: 15px; }
+.cta-btn { text-decoration: none; padding: 12px 22px; border-radius: 8px; font-weight: bold; font-size: 14px; }
+.buy-contact { background-color: var(--accent-color); color: #000; }
+.reviews-btn { background-color: #131924; color: #fff; border: 1px solid #1f293d; }
+.copyright { color: var(--text-muted); font-size: 12px; }
+
+/* ==========================================================================
+   МАГИЯ АДАПТИВА: СТИЛИ ДЛЯ ТЕЛЕФОНОВ (ЭКРАНЫ МЕНЬШЕ 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100vw;
+        height: auto;
+        padding: 15px 15px 10px 15px;
+        border-right: none;
+        border-bottom: 1px solid #1f293d;
+    }
+
+    .sidebar .logo {
+        margin-bottom: 15px;
+        font-size: 22px;
+    }
+
+    .tabs-vertical {
+        flex-direction: row;
+        overflow-x: auto;
+        white-space: nowrap;
+        gap: 10px;
+        padding-bottom: 8px;
+        width: 100%;
+        -webkit-overflow-scrolling: touch;
+    }
+    .tabs-vertical::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+        display: inline-flex;
+        width: auto;
+        padding: 10px 16px;
+        font-size: 14px;
+        border-radius: 9px;
+    }
+    .tab-btn:hover, .tab-btn.active {
+        transform: none;
+    }
+
+    .sidebar-badges {
+        display: none;
+    }
+
+    .clean-header {
+        padding: 20px 15px;
+    }
+
+    .hero-title h1 { font-size: 24px; }
+    .hero-title p { font-size: 13px; }
+
+    .container {
+        padding: 20px 15px;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100%, 1fr));
+        gap: 20px;
+    }
+
+    .product-detail-wrapper {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .detail-left {
+        height: 200px;
+        font-size: 80px;
+    }
+    .detail-left i { font-size: 90px; }
+    .detail-right h2 { font-size: 22px; }
+
+    .detail-actions-panel {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px;
+        text-align: center;
+    }
+    .action-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+    .action-btn {
+        justify-content: center;
+    }
+
+    .cart-page-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .cart-item-row {
+        padding: 12px;
+        gap: 12px;
+    }
+    .cart-item-row .item-img { font-size: 24px; width: 35px; }
+
+    .footer-contacts {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    .footer-contacts .cta-btn {
+        text-align: center;
+    }
+}

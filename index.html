@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Per4ik Shop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        
+        <aside class="sidebar">
+            <div class="logo">Per4ik <span>Shop</span></div>
+            
+            <div class="tabs-vertical">
+                <button class="tab-btn active" id="btn-region" onclick="switchTab(event, 'region')">
+                    <span class="tab-icon">🪐</span>
+                    <span class="tab-text">Смена региона</span>
+                </button>
+                <button class="tab-btn" id="btn-proxy" onclick="switchTab(event, 'proxy')">
+                    <span class="tab-icon">🧷</span>
+                    <span class="tab-text">DNS Прокси</span>
+                </button>
+                <button class="tab-btn" id="btn-fiz" onclick="switchTab(event, 'fiz')">
+                    <span class="tab-icon">✅</span>
+                    <span class="tab-text">Физ. номера</span>
+                </button>
+                <button class="tab-btn" id="btn-other" onclick="switchTab(event, 'other')">
+                    <span class="tab-icon">🌟</span>
+                    <span class="tab-text">Прочее</span>
+                </button>
+            </div>
+
+            <div class="sidebar-badges">
+                <span>🪪 Топовые цены</span>
+                <span>📊 Гарант сделок</span>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            
+            <header class="clean-header">
+                <div class="hero-title">
+                    <h1>Per4ik Shop 👋</h1>
+                    <p>🛡 Безопасность сделок | ⏰ 10:30 — 01:00</p>
+                </div>
+                <div class="cart-widget" onclick="openCartView()">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <div class="cart-info">
+                        <span id="cart-count">Товаров: 0</span>
+                        <span id="cart-total" class="cart-total-price">0 BYN</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="container">
+                
+                <div id="shop-view">
+                    <div class="products-grid" id="products-container">
+                        </div>
+                </div>
+
+                <div id="details-view" class="hidden">
+                    <button class="back-btn" onclick="backToShop()"><i class="fa-solid fa-arrow-left"></i> Назад</button>
+                    
+                    <div class="product-detail-wrapper">
+                        <div class="detail-left" id="detail-icon-zone"></div>
+                        <div class="detail-right">
+                            <h2 id="detail-title">Название товара</h2>
+                            <div class="detail-description">
+                                <p id="detail-text-content">Описание товара...</p>
+                                <h3>Доступные валюты для оплаты:</h3>
+                                <div id="detail-prices-list"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-actions-panel">
+                        <div class="action-price-info">
+                            <span>Итого к оплате:</span>
+                            <span id="detail-action-price" class="action-price-val">0 BYN</span>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="action-btn add-to-cart-btn" onclick="handleAddToCart()">
+                                <i class="fa-solid fa-cart-plus"></i> В корзину
+                            </button>
+                            <a href="https://t.me/vobmy" target="_blank" class="action-btn buy-now-btn">
+                                <i class="fa-solid fa-bolt"></i> Купить сразу
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="cart-view" class="hidden">
+                    <button class="back-btn" onclick="backToShop()"><i class="fa-solid fa-arrow-left"></i> Назад</button>
+                    
+                    <div class="cart-page-layout">
+                        <div class="cart-items-list" id="cart-items-container">
+                            </div>
+                        
+                        <div class="cart-summary-card">
+                            <h3>Ваш заказ</h3>
+                            <div class="summary-row">
+                                <span>Всего товаров:</span>
+                                <span id="summary-count">0 шт.</span>
+                            </div>
+                            <div class="summary-row total-row">
+                                <span>К оплате:</span>
+                                <span id="summary-total">0 BYN</span>
+                            </div>
+                            <button class="checkout-btn" onclick="openCheckoutModal()">
+                                <i class="fa-solid fa-credit-card"></i> Перейти к оплате
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+
+            <footer>
+                <div class="footer-contacts">
+                    <a href="https://t.me/vobmy" target="_blank" class="cta-btn buy-contact">💵 Купить у @vobmy</a>
+                    <a href="#" class="cta-btn reviews-btn">💬 Отзывы</a>
+                </div>
+                <p class="copyright">&copy; 2026 Per4ik Shop. Все права защищены.</p>
+            </footer>
+
+        </div>
+    </div>
+
+    <div id="checkout-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeCheckoutModal()">&times;</button>
+            <h2>Выбор способа оплаты</h2>
+            <p>Выберите валюту для совершения перевода:</p>
+            
+            <div class="payment-methods">
+                <button class="pay-method-btn" onclick="selectCurrency('BYN')">🇧🇾 Белорусские рубли (BYN)</button>
+                <button class="pay-method-btn" onclick="selectCurrency('USD')">🇺🇸 Доллары (USD $)</button>
+                <button class="pay-method-btn" onclick="selectCurrency('TON')">💎 Криптовалюта (TON)</button>
+            </div>
+
+            <div id="payment-instruction" class="instruction-box hidden">
+                <p id="instruction-text"></p>
+                <a href="https://t.me/vobmy" target="_blank" class="confirm-payment-btn">
+                    <i class="fa-brands fa-telegram"></i> Подтвердить в Telegram
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
